@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Catalogo de alimentos - Rico & Facil</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<style>
+body { background: #fff; color: #080808; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; }
+.container { margin-top: 30px; } 
+.categoria-lista li { list-style: none; margin: 5px 0; cursor: pointer; padding: 4px 8px; border-radius: 5px; }
+.categoria-lista li:hover, .category-active { background: #a7611b; color: white; }
+.card-title { background: #fcfcfc; color: #633303; padding: 10px 10px; border-radius: 50px; }
+.precio-tag { background: #fdfdfd; color: rgb(0, 0, 0); padding: 4px 50px; border-radius: 50px; }
+.btn-custom { background: #a7611b; color: white; border: none; }
+.btn-custom:hover { background: #0b7dda; color: white; }
+.catalog-titulo { font-size: 2rem; font-weight: bold; margin-bottom: 20px; color: #222; }
+.categoria-lista { padding: 10px; }
+</style>
+</head>
+<body> 
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-3">
+      <div class="catalog-titulo">Catálogo de alimentos</div>
+      <ul class="categoria-lista" id="categoria-lista">
+        <li class="category-active" data-cat="panaderia">- Panadería</li>
+        <li data-cat="snacks">- Snacks</li>
+        <li data-cat="harinas">- Harinas y Mezclas</li>
+        <li data-cat="bebidas">- Bebidas</li>
+        <li data-cat="postres">- Postres y Dulces</li>
+      </ul>
+    </div>
+
+    <div class="col-md-9">
+      <div class="row" id="product-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const productos = {
+  panaderia: [
+    {nombre:"Pan de molde blanco sin gluten",precio:4990,desc:"Pan de molde blanco hecho con harina de arroz, maíz y mandioca.",img:"Fotos/pan_de_molde_sin_gluten.jpg"},
+    {nombre:"Mini Baguette sin gluten",precio:2200,desc:"Mini Pan baguette sin gluten.",img:"Fotos/Mini_Baguette.jpg"},
+    {nombre:"Masa para pizza",precio:1800,desc:"Ideal para pizzas caseras.",img:"Fotos/pan.jpg"},
+    {nombre:"Pan de molde",precio:2700,desc:"Perfecto para sandwiches.",img:"Fotos/pan.jpg"},
+    {nombre:"Focaccia",precio:2000,desc:"Con hierbas y aceite de oliva.",img:"Fotos/pan.jpg"},
+    {nombre:"Pan de centeno",precio:2400,desc:"Para los amantes del sabor intenso.",img:"Fotos/pan.jpg"},
+    {nombre:"Mini baguette",precio:1100,desc:"Individuales y prácticas.",img:"Fotos/pan.jpg"},
+    {nombre:"Pan de avena",precio:2100,desc:"Aporta fibra a tu desayuno.",img:"Fotos/pan.jpg"}
+  ],
+  snacks: [
+    {nombre:"Mix frutos secos",precio:1300,desc:"Rico en energía y sabor.",img:"Fotos/pan.jpg"},
+    {nombre:"Chips de plátano",precio:1200,desc:"Alternativa crujiente.",img:"Fotos/pan.jpg"}
+  ],
+  harinas: [
+    {nombre:"Harina de arroz",precio:1500,desc:"Polvo fino de arroz molido.",img:"Fotos/pan.jpg"},
+    {nombre:"Harina de almendra",precio:2000,desc:"Fina y sin gluten.",img:"Fotos/pan.jpg"}
+  ],
+  bebidas: [
+    {nombre:"Jugo natural",precio:900,desc:"Frutilla recién exprimida.",img:"Fotos/pan.jpg"},
+    {nombre:"Café orgánico",precio:1800,desc:"Sabor intenso.",img:"Fotos/pan.jpg"}
+  ],
+  postres: [
+    {nombre:"Brownie",precio:2000,desc:"Dulce, húmedo y chocolatoso.",img:"Fotos/pan.jpg"},
+    {nombre:"Cheesecake",precio:3000,desc:"Con base de galleta.",img:"Fotos/pan.jpg"}
+  ]
+};
+
+const lista = document.getElementById('product-list');
+function mostrar(cat){
+  lista.innerHTML='';
+  productos[cat].forEach(p=>{
+    lista.innerHTML += `
+      <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+        <div class="card p-3 h-100">
+          <img src="${p.img}" class="card-img-top mb-2" style="max-height:150px;object-fit:contain;">
+          <div class="card-title">${p.nombre}</div>
+          <div class="precio-tag">$${p.precio} clp</div>
+          <p>${p.desc}</p>
+          <button class="btn btn-custom w-100">Agregar al carro</button>
+        </div>
+      </div>`;
+  });
+}
+
+document.querySelectorAll('#categoria-lista li').forEach(li=>{
+  li.addEventListener('click',()=>{
+    document.querySelectorAll('#categoria-lista li').forEach(x=>x.classList.remove('category-active'));
+    li.classList.add('category-active');
+    mostrar(li.dataset.cat);
+  });
+});
+
+mostrar('panaderia');
+</script>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte y Control de Devoluciones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        
+        body {
+            background-color: #ffffff;
+            padding-top: 40px;
+            padding-bottom: 50px;
+        }
+        .report-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+            background-color: #f8f9fa; 
+        }
+        
+       
+        .header-row {
+            display: flex;
+            font-weight: bold;
+            color: #343a40;
+            padding: 10px 0;
+            border-radius: 5px;
+            background-color: #fce4ec; 
+            border: 1px solid #ffc1d3; 
+        }
+        .header-cell {
+            text-align: center;
+            padding: 0 10px;
+        }
+
+    
+        .data-row {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1rem;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+        .data-row:last-child {
+            border-bottom: none;
+        }
+        .data-row:hover {
+            background-color: #f1f1f1;
+        }
+        .data-cell {
+            text-align: center;
+            padding: 0 10px;
+            color: #343a40;
+            flex: 1; 
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .data-cell-comentarios {
+            flex: 2; 
+            text-align: left;
+            white-space: normal;
+        }
+        
+      
+        .highlight-pending { 
+            background-color: #fbe4d8; 
+            border-left: 5px solid #a0522d; 
+        }
+        
+        
+        .highlight-approved { 
+            background-color: #e6ffe6; 
+            border-left: 5px solid #2e8b57; 
+        }
+
+        
+        .highlight-rejected { 
+            background-color: #ffe8e8; 
+            border-left: 5px solid #8b0000; 
+        }
+
+       
+        .col-solicitud, .col-pedido, .col-cliente, .col-fecha { flex: 1.2; }
+        .col-estado { flex: 1.5; }
+        .col-comentarios { flex: 2; }
+    </style>
+</head>
+<body>
+
+    <div class="container report-container">
+        <h2 class="mb-5 pb-3 border-bottom">Reporte y Control de Devoluciones</h2>
+
+        <div class="header-row mb-3">
+            <div class="header-cell col-solicitud">Solicitud</div>
+            <div class="header-cell col-pedido">Pedido</div>
+            <div class="header-cell col-cliente">Cliente</div>
+            <div class="header-cell col-fecha">Fecha Solicitud</div>
+            <div class="header-cell col-estado">Estado</div>
+            <div class="header-cell col-comentarios">Comentarios</div>
+        </div>
+
+        <div class="data-row highlight-pending" data-id="DEV-1001" data-status="Pendiente" onclick="editDevolucion('DEV-1001')">
+            <div class="data-cell col-solicitud fw-bold">DEV-1001</div>
+            <div class="data-cell col-pedido">00001234</div>
+            <div class="data-cell col-cliente">María Pérez</div>
+            <div class="data-cell col-fecha">20/09/2025</div>
+            <div class="data-cell col-estado text-warning">Pendiente</div>
+            <div class="data-cell data-cell-comentarios">Esperando revisión</div>
+        </div>
+
+        <div class="data-row highlight-approved" data-id="DEV-1002" data-status="Aprobado" onclick="editDevolucion('DEV-1002')">
+            <div class="data-cell col-solicitud fw-bold">DEV-1002</div>
+            <div class="data-cell col-pedido">00001229</div>
+            <div class="data-cell col-cliente">Luis Martínez</div>
+            <div class="data-cell col-fecha">18/09/2025</div>
+            <div class="data-cell col-estado text-success">Aprobado</div>
+            <div class="data-cell data-cell-comentarios">Producto devuelto y reembolsado</div>
+        </div>
+
+        <div class="data-row highlight-rejected" data-id="DEV-1003" data-status="Rechazado" onclick="editDevolucion('DEV-1003')">
+            <div class="data-cell col-solicitud fw-bold">DEV-1003</div>
+            <div class="data-cell col-pedido">00001225</div>
+            <div class="data-cell col-cliente">Carmen Soto</div>
+            <div class="data-cell col-fecha">15/09/2025</div>
+            <div class="data-cell col-estado text-danger">Rechazado</div>
+            <div class="data-cell data-cell-comentarios">Producto no corresponde a la devolución</div>
+        </div>
+        
+        <div class="data-row" data-id="DEV-1004" data-status="Pendiente" onclick="editDevolucion('DEV-1004')">
+            <div class="data-cell col-solicitud fw-bold">DEV-1004</div>
+            <div class="data-cell col-pedido">00001230</div>
+            <div class="data-cell col-cliente">Andrés Naranjo</div>
+            <div class="data-cell col-fecha">21/09/2025</div>
+            <div class="data-cell col-estado text-warning">Pendiente</div>
+            <div class="data-cell data-cell-comentarios">En espera de envío del producto.</div>
+        </div>
+
+
+      
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+       
+        function editDevolucion(devolucionID) {
+            const row = document.querySelector(`[data-id="${devolucionID}"]`);
+            const pedidoID = row.querySelector('.col-pedido').textContent;
+            const estado = row.getAttribute('data-status');
+
+            alert(`Gestión de Devolución:\nID Solicitud: ${devolucionID}\nPedido: ${pedidoID}\nEstado actual: ${estado}\n(Simulación: Aquí se abriría un formulario de edición para cambiar el estado y los comentarios.)`);
+        }
+    </script>
+</body>
+</html>
